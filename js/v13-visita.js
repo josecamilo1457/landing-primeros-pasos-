@@ -3,11 +3,51 @@
   const ATTRIBUTION_WEBHOOK = 'https://primeros-pasos-notifier.primeros-pasos-notifier.workers.dev/landing-click';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Los parámetros del clic actual prevalecen sobre cualquier visita previa.
+  // Si el almacenamiento está bloqueado, sólo usamos los datos de la URL:
+  // no inventamos ni intentamos recuperar cookies o valores inaccesibles.
+  const ATTRIBUTION_PARAMS = {
+    gclid: 'gclid',
+    fbclid: 'fbclid',
+    utm_source: 'utm_source',
+    utm_medium: 'utm_medium',
+    utm_campaign: 'utm_campaign',
+    utm_term: 'utm_term',
+    utm_content: 'utm_content',
+    ad_placement: 'placement'
+  };
+
+  function safeLocalGet(key) {
+    try { return window.localStorage.getItem(key); }
+    catch { return null; }
+  }
+
+  function readAttribution(params) {
+    const incoming = Object.fromEntries(
+      Object.entries(ATTRIBUTION_PARAMS).map(([key, param]) => [key, params.get(param) || null])
+    );
+    const hasIncoming = Object.values(incoming).some(Boolean);
+    const values = hasIncoming ? incoming : Object.fromEntries(
+      Object.keys(ATTRIBUTION_PARAMS).map(key => [key, safeLocalGet(key)])
+    );
+    return { hasIncoming, values };
+  }
+
+  function attributionTimestamp(attribution) {
+    // Ante un clic nuevo no reutilizar un timestamp de una campaña vieja
+    // si no se pudo escribir el nuevo conjunto de parámetros.
+    const persisted = !attribution.hasIncoming ||
+      Object.entries(attribution.values).every(([key, value]) => safeLocalGet(key) === value);
+    return (persisted ? Number(safeLocalGet('attribution_timestamp_ms')) : 0) || Date.now();
+  }
+
   // ── Genera ID corto de atribución con prefijo de canal (ej. "M-A7K3") ─
-  function generateRefId() {
-    const params = new URLSearchParams(window.location.search);
+  function generateRefId(
+    params = new URLSearchParams(window.location.search),
+    attribution = readAttribution(params)
+  ) {
     const currentSource = (params.get('utm_source') || '').toLowerCase();
-    const storedSource = (localStorage.getItem('utm_source') || '').toLowerCase();
+    const storedSource = (attribution.values.utm_source || '').toLowerCase();
     const metaSources = new Set(['meta', 'fb', 'ig', 'an', 'th', 'facebook', 'instagram', 'threads', 'messenger']);
     const sourcePrefix = (source) => metaSources.has(source) ? 'M-' : source === 'google' ? 'G-' : 'D-';
     let prefix;
@@ -18,13 +58,13 @@
       prefix = 'G-';
     } else if (params.has('fbclid')) {
       prefix = 'M-';
-    } else if (currentSource) {
+    } else if (currentSource || attribution.hasIncoming) {
       prefix = 'D-';
     } else if (storedSource) {
       prefix = sourcePrefix(storedSource);
-    } else if (localStorage.getItem('gclid')) {
+    } else if (attribution.values.gclid) {
       prefix = 'G-';
-    } else if (localStorage.getItem('fbclid')) {
+    } else if (attribution.values.fbclid) {
       prefix = 'M-';
     } else {
       prefix = 'D-';
@@ -50,8 +90,10 @@
   }
 
   function getCookie(name) {
-    const prefix = `${name}=`;
-    return String(document.cookie || '').split(';').map((part) => part.trim()).find((part) => part.startsWith(prefix))?.slice(prefix.length) || null;
+    try {
+      const prefix = `${name}=`;
+      return String(document.cookie || '').split(';').map((part) => part.trim()).find((part) => part.startsWith(prefix))?.slice(prefix.length) || null;
+    } catch { return null; }
   }
 
   // ── Indicador de progreso de lectura y header sticky ────────────────
@@ -85,63 +127,81 @@
   // ── Tracking de CTAs WhatsApp (clic + atribución first-party + GTM + Ref ID) ─
   document.querySelectorAll('[data-track]').forEach((element) => {
     element.addEventListener('click', (e) => {
-      e.preventDefault();
       const placement = element.dataset.track;
-      sessionStorage.setItem('pp_nov_dic_whatsapp_clicked', '1');
-      const refId = generateRefId();
-
-      // 1. Abrir WhatsApp de inmediato (antes de cualquier llamada asíncrona)
-      const waUrlWithRef = buildWaUrlWithRef(element.href, refId);
-      window.open(waUrlWithRef, '_blank', 'noopener,noreferrer');
-
-      // 2. GTM dataLayer
-      window.dataLayer.push({
-        event: 'whatsapp_interview_request',
-        signal_type: 'click',
-        page_variant: 'v12-visita',
-        placement,
-        ref_id: refId
-      });
-      if (['promo_empezar_ahora', 'oferta_empezar_ahora', 'cierre'].includes(placement)) {
-        window.dataLayer.push({ event: 'landing_offer_click', offer: 'visita_2027', placement, ref_id: refId });
+      let refId, waUrlWithRef, attribution;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        attribution = readAttribution(params);
+        refId = generateRefId(params, attribution);
+        waUrlWithRef = buildWaUrlWithRef(element.href, refId);
+      } catch {
+        // Si falla la preparación, conservar el enlace nativo de WhatsApp.
+        return;
       }
 
-      // 3. Meta Pixel — señal intermedia. Lead queda reservado para un
-      // mensaje real confirmado server-side por Tita/Sniper/CAPI.
-      if (typeof window.fbq === 'function') {
-        window.fbq('trackCustom', 'WhatsAppClick', {
-          placement,
-          ref_id: refId,
-          page_variant: 'v12-visita'
-        });
-      }
+      e.preventDefault();
+      try { window.sessionStorage.setItem('pp_nov_dic_whatsapp_clicked', '1'); }
+      catch { /* almacenamiento bloqueado: no impedir el contacto */ }
 
-      // 4. Webhook first-party de atribución — fire-and-forget con keepalive
-      fetch(ATTRIBUTION_WEBHOOK, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          whatsapp: element.href || '',
-          whatsapp_with_ref: waUrlWithRef,
-          event_type: 'whatsapp_click',
-          fbc: getCookie('_fbc'),
-          fbp: getCookie('_fbp'),
-          click_epoch_ms: Number(localStorage.getItem('attribution_timestamp_ms')) || Date.now(),
-          gclid: localStorage.getItem('gclid'),
-          fbclid: localStorage.getItem('fbclid'),
-          utm_source: localStorage.getItem('utm_source'),
-          utm_medium: localStorage.getItem('utm_medium'),
-          utm_campaign: localStorage.getItem('utm_campaign'),
-          utm_term: localStorage.getItem('utm_term'),
-          utm_content: localStorage.getItem('utm_content'),
-          ad_placement: localStorage.getItem('ad_placement'),
-          boton: placement,
-          ref_id: refId,
+      // 1. Abrir WhatsApp de inmediato, antes de cualquier llamada asíncrona.
+      try { window.open(waUrlWithRef, '_blank', 'noopener,noreferrer'); }
+      catch { window.location.assign(waUrlWithRef); }
+
+      // 2. GTM dataLayer — se conserva el contrato y el placement.
+      try {
+        window.dataLayer.push({
+          event: 'whatsapp_interview_request',
+          signal_type: 'click',
           page_variant: 'v12-visita',
-          fecha: new Date().toISOString()
-        }),
-        keepalive: true
-      }).catch(() => { /* fail silently en producción */ });
+          placement,
+          ref_id: refId
+        });
+        if (['promo_empezar_ahora', 'oferta_empezar_ahora', 'cierre'].includes(placement)) {
+          window.dataLayer.push({ event: 'landing_offer_click', offer: 'visita_2027', placement, ref_id: refId });
+        }
+      } catch { /* no impedir otros destinos de medición */ }
+
+      // 3. Meta Pixel — señal intermedia. Lead sigue reservado al mensaje real
+      // confirmado server-side por Tita/Sniper/CAPI.
+      try {
+        if (typeof window.fbq === 'function') {
+          window.fbq('trackCustom', 'WhatsAppClick', {
+            placement,
+            ref_id: refId,
+            page_variant: 'v12-visita'
+          });
+        }
+      } catch { /* Pixel no disponible: conservar el webhook */ }
+
+      // 4. Webhook first-party — mismo payload y los parámetros disponibles.
+      const values = attribution.values;
+      try {
+        fetch(ATTRIBUTION_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            whatsapp: element.href || '',
+            whatsapp_with_ref: waUrlWithRef,
+            event_type: 'whatsapp_click',
+            fbc: getCookie('_fbc'),
+            fbp: getCookie('_fbp'),
+            click_epoch_ms: attributionTimestamp(attribution),
+            gclid: values.gclid,
+            fbclid: values.fbclid,
+            utm_source: values.utm_source,
+            utm_medium: values.utm_medium,
+            utm_campaign: values.utm_campaign,
+            utm_term: values.utm_term,
+            utm_content: values.utm_content,
+            ad_placement: values.ad_placement,
+            boton: placement,
+            ref_id: refId,
+            page_variant: 'v12-visita',
+            fecha: new Date().toISOString()
+          }),
+          keepalive: true
+        }).catch(() => { /* fail silently en producción */ });
+      } catch { /* el contacto ya se abrió */ }
     });
   });
 

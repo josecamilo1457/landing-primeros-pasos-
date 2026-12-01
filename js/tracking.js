@@ -17,10 +17,16 @@
   // directa conserva el último clic identificado, como en el recorrido existente.
   const hasCurrentAttribution = Object.values(trackingData).some(Boolean);
   if (hasCurrentAttribution) {
-    Object.entries(trackingData).forEach(([key, value]) => {
-      if (value) localStorage.setItem(key, value);
-      else localStorage.removeItem(key);
-    });
-    localStorage.setItem('attribution_timestamp_ms', String(Date.now()));
+    try {
+      const storage = window.localStorage;
+      Object.entries(trackingData).forEach(([key, value]) => {
+        if (value) storage.setItem(key, value);
+        else storage.removeItem(key);
+      });
+      storage.setItem('attribution_timestamp_ms', String(Date.now()));
+    } catch {
+      // El navegador puede bloquear el almacenamiento. No frenar la visita:
+      // v13-visita.js toma directamente los parámetros de la URL actual.
+    }
   }
 })();
