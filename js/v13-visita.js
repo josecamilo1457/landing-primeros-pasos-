@@ -156,7 +156,7 @@
           placement,
           ref_id: refId
         });
-        if (['promo_empezar_ahora', 'oferta_empezar_ahora', 'cierre'].includes(placement)) {
+        if (['promo_empezar_ahora', 'oferta_empezar_ahora', 'cierre', 'footer_cierre_oferta'].includes(placement)) {
           window.dataLayer.push({ event: 'landing_offer_click', offer: 'visita_2027', placement, ref_id: refId });
         }
       } catch { /* no impedir otros destinos de medición */ }
@@ -206,8 +206,8 @@
   });
 
   // ── Tracking de exposición de secciones clave en dataLayer ─────────
-  ['como-funciona', 'familias', 'entrevista', 'cierre'].forEach((id) => {
-    const section = document.getElementById(id);
+  Object.entries({'como-funciona':'dia-a-dia','familias':'familias','entrevista':'visita','cierre':'inscripcion-final'}).forEach(([id, sectionId]) => {
+    const section = document.getElementById(sectionId);
     if (!section || !('IntersectionObserver' in window)) return;
     const seen = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
