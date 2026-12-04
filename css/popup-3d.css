@@ -1,35 +1,17 @@
-/* Popup 2027, isolated responsive component */
-body.pp3d-open {overflow:hidden}
-body.pp3d-open .fixed.bottom-0 {visibility:hidden;pointer-events:none}
+/* Exact approved artwork; real accessible controls sit above its printed buttons. */
+body.pp3d-open{overflow:hidden}
+body.pp3d-open .fixed.bottom-0{visibility:hidden;pointer-events:none}
 #pp3dModal[hidden]{display:none!important}
-.pp3d-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:28px 12px 20px;background:rgba(7,30,43,.66);backdrop-filter:blur(5px);overflow-y:auto;overscroll-behavior:contain;perspective:1100px}
-.pp3d-card{position:relative;box-sizing:border-box;width:min(100%,440px);margin:auto;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;border-radius:28px;border:3px solid #44c6f3;background:#fffaf0;color:#103958;box-shadow:0 7px 0 #037cae,0 22px 70px #001b3e80;font-family:'Plus Jakarta Sans',system-ui,sans-serif;text-align:center;animation:pp3d-arrive .72s cubic-bezier(.18,.86,.25,1.22) both}
-@keyframes pp3d-arrive{0%{opacity:0;transform:translateY(65px) rotateX(24deg) scale(.77)}72%{opacity:1;transform:translateY(-4px) rotateX(-2deg) scale(1.025)}100%{opacity:1;transform:none}}
-.pp3d-top{position:relative;isolation:isolate;overflow:hidden;padding:17px 15px 0;background:radial-gradient(ellipse at 36% 10%,#d8f8ff 0%,#83deff 35%,#21b7ed 80%);border-radius:24px 24px 36% 9%}
-.pp3d-top:before,.pp3d-top:after{content:'';position:absolute;z-index:-1;border-radius:50%;background:#ffffffa1;width:135px;height:80px;bottom:12px;left:-64px;box-shadow:48px -8px 0 #ffffff90}
-.pp3d-top:after{left:auto;right:-64px;bottom:28px}
-.pp3d-close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;z-index:4;border:1px solid #b8e7fa;background:#fff;color:#17496b;border-radius:50%;font-size:27px;line-height:1;box-shadow:0 4px 8px #124c7230;cursor:pointer}
-.pp3d-ribbon{display:inline-block;max-width:calc(100% - 42px);margin:0 38px 7px 0;padding:6px 13px;border:2px solid #ffd47d;border-radius:999px;background:linear-gradient(#ff704d,#d93628);box-shadow:0 3px 0 #b8271a,0 6px 12px #9d402830;color:white;font-size:11px;font-weight:800;letter-spacing:.015em}
-.pp3d-feature{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:157px}
-.pp3d-mascot{width:100%;height:170px;object-fit:contain;filter:drop-shadow(0 8px 5px #124d7270);animation:pp3d-mascot .9s .1s both}
-@keyframes pp3d-mascot{0%{opacity:0;transform:translateY(20px) scale(.8) rotate(-9deg)}70%{opacity:1;transform:translateY(-4px) scale(1.05) rotate(2deg)}100%{transform:none}}
-.pp3d-heading{font-size:clamp(25px,6.5vw,34px);line-height:1.04;letter-spacing:-.045em;font-weight:800;color:#063b66;text-shadow:0 2px 0 #fff,1px 0 0 #fff;margin:0;padding:0 2px 5px}
-.pp3d-heading span{display:block;font-size:1.4em;color:#d93b27;text-shadow:0 2px 0 #fff,0 4px 0 #b3eaff}
-.pp3d-body{padding:10px 15px 14px}
-.pp3d-invite{font-size:clamp(19px,5vw,23px);font-weight:800;line-height:1.15;margin:0 0 6px;color:#073b68}
-.pp3d-copy{font-size:14px;line-height:1.4;margin:0 auto 9px;max-width:350px}
-.pp3d-age{font-size:12px;font-weight:700;color:#1f6384;margin:0 0 10px}
-.pp3d-gift{display:grid;grid-template-columns:minmax(0,1fr) 94px;gap:6px;align-items:center;position:relative;background:linear-gradient(130deg,#f65436,#d53d2c);border:1px solid #ff9a6e;border-radius:19px;box-shadow:0 4px 0 #b82f24,0 7px 16px #a83c252e;padding:9px 8px 9px 11px;color:#fff;text-align:left}
-.pp3d-gift small{display:block;font-size:12px;line-height:1.35;font-weight:600}
-.pp3d-gift strong{display:block;color:#fff0a1;font-size:clamp(19px,5.3vw,24px);line-height:1.12;font-weight:800;letter-spacing:-.025em}
-.pp3d-uniform{width:100%;height:103px;object-fit:contain;filter:drop-shadow(0 6px 5px #6b1e2770);transform:rotate(5deg)}
-.pp3d-scarcity{margin:12px 0 9px;font-size:12px;line-height:1.3;color:#9b3420;font-weight:700}
-.pp3d-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:55px;width:100%;padding:11px 8px;box-sizing:border-box;border:1px solid #0da64c;border-radius:999px;background:linear-gradient(180deg,#1bb658,#08763c);box-shadow:0 4px 0 #075b30,0 7px 16px #0b633330;color:#fff;font-size:19px;line-height:1.15;font-weight:800;text-decoration:none;transition:transform .16s,filter .16s}
-.pp3d-cta:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.pp3d-cta:active{transform:translateY(3px)}
-.pp3d-dismiss{min-height:44px;display:inline-flex;align-items:center;color:#31576b;text-decoration:underline;font-size:13px;background:none;border:none;cursor:pointer}
-.pp3d-tagline{margin:0;font-size:11px;font-weight:600;color:#31576b}
-.pp3d-card button:focus-visible,.pp3d-card a:focus-visible{outline:3px solid #134e95;outline-offset:3px}
-@media(min-width:640px){.pp3d-card{width:465px}.pp3d-mascot{height:205px}.pp3d-body{padding:13px 20px 16px}.pp3d-gift{grid-template-columns:minmax(0,1fr) 112px;padding:11px 12px}.pp3d-uniform{height:114px}}
-@media(max-height:650px){.pp3d-mascot{height:125px}.pp3d-feature{min-height:125px}.pp3d-body{padding-top:7px}.pp3d-uniform{height:80px}}
-@media(prefers-reduced-motion:reduce){.pp3d-card,.pp3d-mascot{animation:none!important}.pp3d-cta{transition:none!important}}
+.pp3d-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px 8px;background:rgba(7,30,43,.66);backdrop-filter:blur(6px);overflow-y:auto;overscroll-behavior:contain;perspective:1200px}
+.pp3d-card{position:relative;isolation:isolate;flex:none;width:min(100%,565px,calc((100dvh - 24px)*.78923));aspect-ratio:1041/1319;margin:auto;animation:pp3d-arrive .85s cubic-bezier(.16,.87,.25,1.2) both}
+.pp3d-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px #031c3790);user-select:none;pointer-events:none}
+.pp3d-hit{position:absolute;display:block;cursor:pointer;background:transparent;border:none;padding:0;border-radius:999px;outline-offset:2px;-webkit-tap-highlight-color:transparent}
+.pp3d-close{left:93.8%;top:8.9%;width:max(8%,44px);height:max(6.3%,44px);transform:translate(-50%,-50%);z-index:3}
+.pp3d-cta{left:19%;width:63.5%;top:80%;height:max(8.7%,44px);z-index:2}
+.pp3d-dismiss{left:27%;width:46%;top:89.6%;height:9.2%;min-height:36px;z-index:1}
+.pp3d-hit:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0c5587}
+.pp3d-cta:hover{background:#ffffff15}
+.pp3d-cta:active{background:#092d2520}
+.pp3d-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes pp3d-arrive{0%{opacity:0;transform:translateY(60px) rotateX(22deg) scale(.74)}65%{opacity:1;transform:translateY(-5px) rotateX(-2deg) scale(1.025)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pp3d-card{animation:none!important}}

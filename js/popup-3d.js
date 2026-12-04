@@ -3,6 +3,7 @@
   const modal=document.getElementById('pp3dModal');
   if(!modal)return;
   const close=document.getElementById('pp3dCloseBtn'), dismiss=document.getElementById('pp3dDismissBtn'), cta=document.getElementById('pp3dCtaBtn');
+  const art=document.getElementById('pp3dArt');
   const seenKey='pp_3d_popup_seen_v1', waKey='pp_nov_dic_whatsapp_clicked';
   const read=key=>{try{return sessionStorage.getItem(key)==='1'}catch{return false}};
   const save=key=>{try{sessionStorage.setItem(key,'1')}catch{}};
@@ -13,6 +14,7 @@
   const videoPlaying=()=>Array.from(document.querySelectorAll('video')).some(v=>!v.paused&&!v.ended);
   function cleanup(){clearInterval(timer);window.removeEventListener('scroll',check)}
   function show(){
+    if(!art?.complete||!art.naturalWidth)return;
     if(opened||(!force&&(clicked||read(seenKey)))){cleanup();return}
     if(!force&&(menuOpen()||videoPlaying()||document.hidden))return;
     opened=true;cleanup();if(!force)save(seenKey);
@@ -46,6 +48,6 @@
     clicked=true;save(waKey);save(seenKey);cleanup();
     if(a===cta)setTimeout(hide,250);
   },true);
-  if(force){setTimeout(show,350);return}
+  if(force){if(art?.complete)setTimeout(show,350);else art?.addEventListener('load',()=>setTimeout(show,350),{once:true});return}
   if(!clicked&&!read(seenKey)){timer=setInterval(check,500);window.addEventListener('scroll',check,{passive:true})}
 })();
