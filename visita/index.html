@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jardín Maternal Primeros Pasos · San Miguel | Desde 18 meses aprox. a 4 años</title>
-  <meta name="description" content="Más de 20 años acompañando las primeras infancias en San Miguel. Jardín maternal privado desde 18 meses aprox. a 4 años, cero paros, horario de 7:30 a 17 hs y dos sedes: Paunero 2117 y Monseñor Blois 1684. Vení a vivirlo con tu hijo.">
+  <title>Jardín Maternal Primeros Pasos | San Miguel</title>
+  <meta name="description" content="Jardín maternal privado en San Miguel, desde 18 meses aprox. a 4 años. Dos sedes, más de 20 años de trayectoria y horario extendido. Agendá tu entrevista.">
   <link rel="canonical" href="https://www.jardinprimerospasos.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Jardín Maternal Primeros Pasos · San Miguel | Vacantes 2027">
   <meta property="og:description" content="Un espacio único para sus primeros pasos en San Miguel. Vení con tu hijo a vivir una actividad con nuestras seños y conversar con Rosana.">
   <meta property="og:url" content="https://www.jardinprimerospasos.com/">
+  <meta property="og:image" content="https://www.jardinprimerospasos.com/images/hero-patio-ronda.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- SEO Local: Schema.org ChildCare multi-ubicación (Paunero 2117 y Monseñor A. Blois 1684) -->
   <script type="application/ld+json">
@@ -18,12 +20,50 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://www.jardinprimerospasos.com/#organizacion",
+        "name": "Jardín Maternal Primeros Pasos",
+        "url": "https://www.jardinprimerospasos.com/",
+        "logo": "https://www.jardinprimerospasos.com/assets/logo-circular-primeros-pasos.png",
+        "location": [
+          {
+            "@id": "https://www.jardinprimerospasos.com/#sede-paunero"
+          },
+          {
+            "@id": "https://www.jardinprimerospasos.com/#sede-blois"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.jardinprimerospasos.com/#website",
+        "url": "https://www.jardinprimerospasos.com/",
+        "name": "Jardín Maternal Primeros Pasos",
+        "inLanguage": "es-AR",
+        "publisher": {
+          "@id": "https://www.jardinprimerospasos.com/#organizacion"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.jardinprimerospasos.com/#webpage",
+        "url": "https://www.jardinprimerospasos.com/",
+        "name": "Jardín Maternal Primeros Pasos en San Miguel",
+        "inLanguage": "es-AR",
+        "isPartOf": {
+          "@id": "https://www.jardinprimerospasos.com/#website"
+        },
+        "about": {
+          "@id": "https://www.jardinprimerospasos.com/#organizacion"
+        }
+      },
+      {
         "@type": "ChildCare",
         "@id": "https://www.jardinprimerospasos.com/#sede-paunero",
         "name": "Jardín Maternal Primeros Pasos · Sede Paunero",
-        "url": "https://www.jardinprimerospasos.com/",
+        "url": "https://www.jardinprimerospasos.com/#sede-paunero",
         "telephone": "+54-9-11-3001-1050",
-        "description": "Jardín maternal privado en San Miguel con más de 20 años de trayectoria. Ingreso desde 18 meses hasta 4 años, Sala de 2, cero paros, grupos de hasta 15 chicos con docente y auxiliar compartida.",
+        "description": "Jardín maternal privado en San Miguel con más de 20 años de trayectoria. Ingreso desde 18 meses hasta 4 años, Sala de 2, cero paros.",
         "openingHours": "Mo-Fr 07:30-17:00",
         "address": {
           "@type": "PostalAddress",
@@ -33,17 +73,18 @@
           "postalCode": "B1663NDC",
           "addressCountry": "AR"
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.7",
-          "reviewCount": "56"
-        }
+        "parentOrganization": {
+          "@id": "https://www.jardinprimerospasos.com/#organizacion"
+        },
+        "image": "https://www.jardinprimerospasos.com/images/hero-patio-ronda.jpg",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Jardin+Primeros+Pasos+Paunero+2117+San+Miguel",
+        "logo": "https://www.jardinprimerospasos.com/assets/logo-circular-primeros-pasos.png"
       },
       {
         "@type": "ChildCare",
         "@id": "https://www.jardinprimerospasos.com/#sede-blois",
         "name": "Jardín Maternal Primeros Pasos · Sede Monseñor Blois",
-        "url": "https://www.jardinprimerospasos.com/",
+        "url": "https://www.jardinprimerospasos.com/#sede-blois",
         "telephone": "+54-9-11-3001-1050",
         "description": "Sede Monseñor Blois de Jardín Maternal Primeros Pasos en San Miguel. Misma filosofía, actividades, horarios de 7:30 a 17 hs y equipo docente que Sede Paunero.",
         "openingHours": "Mo-Fr 07:30-17:00",
@@ -55,11 +96,12 @@
           "postalCode": "B1663",
           "addressCountry": "AR"
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "reviewCount": "16"
-        }
+        "parentOrganization": {
+          "@id": "https://www.jardinprimerospasos.com/#organizacion"
+        },
+        "image": "https://www.jardinprimerospasos.com/images/hero-patio-ronda.jpg",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Jardin+Maternal+Primeros+Pasos+Monsenor+Blois+1684+San+Miguel",
+        "logo": "https://www.jardinprimerospasos.com/assets/logo-circular-primeros-pasos.png"
       }
     ]
   }
@@ -336,9 +378,9 @@
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Contexto institucional inmediato, sin eyebrow gritón -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-5 sm:pb-7 border-b border-petrol/12 text-sm text-ink/75 hero-enter">
-          <p class="font-medium text-petrol">
+          <h1 class="font-medium text-petrol">
             Jardín Maternal Primeros Pasos · <span class="text-ink/75 font-normal">San Miguel, Buenos Aires</span>
-          </p>
+          </h1>
           <p class="text-terracotta font-medium">
             Desde 18 meses aprox. a 4 años · Vacantes 2027
           </p>
@@ -351,9 +393,9 @@
               “El Mejor lugar después del Hogar.”
             </p>
 
-            <h1 class="font-serif text-[36px] sm:text-[48px] lg:text-[56px] font-normal text-petrol leading-[1.04] tracking-[-0.02em]">
+            <h2 class="font-serif text-[36px] sm:text-[48px] lg:text-[56px] font-normal text-petrol leading-[1.04] tracking-[-0.02em]">
               Un espacio único para sus <span class="italic">primeros pasos.</span>
-            </h1>
+            </h2>
 
             <!-- En mobile 390px la fotografía real aparece inmediatamente con protagonismo sin texto encima -->
             <div class="lg:hidden pt-1">
@@ -905,7 +947,7 @@
 
           <div class="grid md:grid-cols-2 gap-8 lg:gap-12 border-t border-petrol/15 pt-8">
             <!-- Sede Paunero -->
-            <div class="flex flex-col justify-between gap-6">
+            <div id="sede-paunero" class="flex flex-col justify-between gap-6">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span class="font-semibold text-terracotta">Sede de entrevistas con Rosana</span>
@@ -939,7 +981,7 @@
             </div>
 
             <!-- Sede Monseñor Blois -->
-            <div class="flex flex-col justify-between gap-6 pt-8 border-t border-petrol/15 md:pt-0 md:border-t-0 md:border-l md:pl-10">
+            <div id="sede-blois" class="flex flex-col justify-between gap-6 pt-8 border-t border-petrol/15 md:pt-0 md:border-t-0 md:border-l md:pl-10">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span class="font-semibold text-petrol/75">Misma filosofía y horarios</span>
